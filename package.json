@@ -1,0 +1,15 @@
+{
+  "name": "open-agentic-web-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LocalRig Studio & ModelSpec Atlas — Privacy-First Federated Local AI Hardware & Model Spec Workbench for the Open Agentic Web (MVP Profile 0.3).",
+  "scripts": {
+    "test:physics": "node --test \"packages/vram-physics/tests/*.test.mjs\"",
+    "test:atlas": "node --test \"sites/modelspec-atlas/tests/*.test.mjs\"",
+    "test:studio": "node --test \"sites/localrig-studio/tests/*.test.mjs\"",
+    "test": "node --test \"packages/vram-physics/tests/*.test.mjs\" \"sites/modelspec-atlas/tests/*.test.mjs\" \"sites/localrig-studio/tests/*.test.mjs\"",
+    "sync": "node scripts/sync_physics.mjs"
+  },
+  "license": "MIT"
+}

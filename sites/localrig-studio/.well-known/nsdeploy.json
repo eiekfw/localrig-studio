@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "localrig_studio",
+      "front_man": "rig_architect",
+      "aliases": [
+        "localrig_studio",
+        "rig_architect"
+      ],
+      "url": "localrig_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

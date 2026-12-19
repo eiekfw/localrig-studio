@@ -1,0 +1,83 @@
+{
+  "brand": "ModelSpec Atlas Oracle",
+  "networks": [
+    {
+      "name": "modelspec_atlas",
+      "front_man": "modelspec_oracle",
+      "hocon": "./modelspec_atlas.network.json",
+      "description": "Look up open-weight LLM architectures, compute exact weights and KV-cache VRAM footprints, compare quantization tiers, and seal verifiable SHA-256 spec sheets.",
+      "tags": [
+        "agentified-website",
+        "llm-specs",
+        "vram-calculator",
+        "open-weights"
+      ],
+      "sample_queries": [
+        "How much VRAM does Qwen3-32B need at Q4_K_M with 32768 context and Q8_0 KV cache?",
+        "Which quantization of Llama-4-Scout-17B-16E fits inside a 96 GB VRAM cap at 16384 context?",
+        "Switch the datasheet view to Qwen3-30B-A3B at Q6_K with 32768 context and a 32 GB target budget.",
+        "Seal the current datasheet as 'Workstation Baseline Spec'.",
+        "Can you order an RTX 5090 or host model weights for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; exposes three public read-only model spec actions to any peer via bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "modelspec_atlas",
+    "front_man": "modelspec_oracle",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "modelspec_atlas",
+        "front_man": "modelspec_oracle",
+        "aliases": [
+          "modelspec_atlas",
+          "modelspec_oracle"
+        ],
+        "url": "modelspec_atlas"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_atlas_catalog",
+      "calculate_model_vram",
+      "compare_quantizations",
+      "select_model_view",
+      "seal_model_spec_sheet"
+    ]
+  }
+}

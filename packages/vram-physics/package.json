@@ -1,0 +1,25 @@
+{
+  "name": "@localrig/vram-physics",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency deterministic LLM VRAM, GQA/MLA/MoE KV-cache, memory-bandwidth roofline tok/s, PSU transient margin, and 36-month local-vs-cloud TCO calculator for the Open Agentic Web.",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./badge": "./rig-fit-badge.js"
+  },
+  "bin": {
+    "vram-physics": "./cli.mjs"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "llm",
+    "vram",
+    "kv-cache",
+    "local-ai",
+    "quantization",
+    "tco",
+    "web-component"
+  ],
+  "license": "MIT"
+}

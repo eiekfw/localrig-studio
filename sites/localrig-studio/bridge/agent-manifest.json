@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "localrig_studio"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

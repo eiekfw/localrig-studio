@@ -1,0 +1,87 @@
+{
+  "brand": "LocalRig Studio Architect",
+  "networks": [
+    {
+      "name": "localrig_studio",
+      "front_man": "rig_architect",
+      "hocon": "./localrig_studio.network.json",
+      "description": "Size local AI GPUs and unified-memory workstations, check 36-month local-vs-cloud TCO against your browser-local private vault, consult ModelSpec Atlas across origins, and seal verified SHA-256 build dossiers.",
+      "tags": [
+        "agentified-website",
+        "local-ai",
+        "hardware-sizing",
+        "vram-physics",
+        "tco"
+      ],
+      "sample_queries": [
+        "Can a single RTX 5090 run Qwen3-32B at Q4_K_M with 32768 context, and what decode tok/s should I expect?",
+        "Does a Mac Studio M3 Ultra 256GB running Qwen3-235B-A22B fit my private budget and beat cloud API spend over 36 months?",
+        "Switch the workbench to 2x RTX 3090 with Llama-3.3-70B-Instruct at Q4_K_M and 16384 context.",
+        "Ask ModelSpec Atlas how much VRAM DeepSeek-V3 671B MLA needs at Q4_K_M with 32768 context.",
+        "Seal the current workstation build as 'Local Coding Rig v1'.",
+        "Can you order these GPUs from a retailer for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://modelspec-atlas.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees on a consent card. Private vault sly_data never crosses origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "localrig_studio",
+    "front_man": "rig_architect",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0d5c75"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "localrig_studio",
+        "front_man": "rig_architect",
+        "aliases": [
+          "localrig_studio",
+          "rig_architect"
+        ],
+        "url": "localrig_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "evaluate_rig",
+      "configure_rig",
+      "evaluate_tco_with_vault",
+      "seal_build_dossier"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ModelSpec Atlas — Open-Weight LLM Memory &amp; Quantization Oracle</title>
+  <meta name="description" content="Independent Open Agentic Web datasheet oracle for open-weight LLM VRAM footprints, GQA/MLA KV-cache scaling, and quantization trade-offs.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/atlas-app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main class="atlas-shell">
+    <header class="atlas-header">
+      <div>
+        <h1>ModelSpec Atlas</h1>
+        <p class="atlas-subtitle">Independent open-weight model architecture &amp; quantization datasheet oracle. Every VRAM figure is computed deterministically in your browser from published parameter, layer, and KV-head specs — zero API key required.</p>
+      </div>
+      <div class="atlas-meta">
+        <span class="meta-chip" id="atlas-version-tag">Datasheet v1</span>
+        <span class="meta-chip">Public bridge: 3 read actions</span>
+        <span class="meta-chip">MVP Profile 0.3</span>
+      </div>
+    </header>
+
+    <section class="atlas-grid" aria-label="Interactive model memory calculator">
+      <aside class="panel panel-tinted">
+        <h2>Configuration</h2>
+        <div class="field-stack">
+          <div class="field">
+            <label for="atlas-model">Open-weight model</label>
+            <select id="atlas-model"></select>
+          </div>
+          <div class="field">
+            <label for="atlas-quant">Weight quantization</label>
+            <select id="atlas-quant"></select>
+          </div>
+          <div class="field">
+            <label for="atlas-kv-quant">KV cache precision</label>
+            <select id="atlas-kv-quant"></select>
+          </div>
+          <div class="field">
+            <label for="atlas-context">Context window</label>
+            <select id="atlas-context"></select>
+          </div>
+          <div class="field">
+            <label for="atlas-concurrency">Concurrent sequences (batch)</label>
+            <input id="atlas-concurrency" type="number" min="1" max="16" value="1">
+          </div>
+          <div class="field">
+            <label for="atlas-vram-budget">Reference VRAM budget (GB)</label>
+            <input id="atlas-vram-budget" type="number" min="8" max="512" step="4" value="24">
+          </div>
+        </div>
+      </aside>
+
+      <div class="panel">
+        <h2>Memory footprint breakdown</h2>
+        <div class="kpi-strip">
+          <div class="kpi">
+            <div class="kpi-label">Total VRAM required</div>
+            <div class="kpi-value" id="metric-total-vram">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Model weights</div>
+            <div class="kpi-value" id="metric-weights-gb">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">KV cache</div>
+            <div class="kpi-value" id="metric-kv-gb">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Runtime overhead</div>
+            <div class="kpi-value" id="metric-overhead-gb">—</div>
+          </div>
+        </div>
+
+        <div class="tier-callout">
+          <div><strong>Recommended hardware tier:</strong> <span id="metric-recommended-tier">—</span></div>
+          <div><strong>Best fit for budget:</strong> <span id="metric-best-quant">—</span></div>
+        </div>
+
+        <div class="legend-row" aria-hidden="true">
+          <span><i class="swatch" style="background:#1e40af"></i>Weights (fits budget)</span>
+          <span><i class="swatch" style="background:#64748b"></i>Weights (over budget)</span>
+          <span><i class="swatch" style="background:#0ea5e9"></i>KV cache</span>
+          <span><i class="swatch" style="background:#cbd5e1"></i>Runtime overhead</span>
+        </div>
+
+        <div id="quant-bar-chart"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quant</th>
+                <th>Bits/weight</th>
+                <th>Quality</th>
+                <th>Weights</th>
+                <th>KV cache</th>
+                <th>Total VRAM</th>
+                <th>Budget status</th>
+              </tr>
+            </thead>
+            <tbody id="quant-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel catalog-section" aria-labelledby="catalog-heading">
+      <div class="section-bar">
+        <h2 id="catalog-heading">Published open-weight catalog (12 models)</h2>
+        <div class="field">
+          <label for="atlas-arch-filter">Architecture</label>
+          <select id="atlas-arch-filter">
+            <option value="all">All architectures</option>
+            <option value="Dense">Dense transformers</option>
+            <option value="MoE">Mixture-of-Experts (MoE)</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Architecture</th>
+              <th>Parameters</th>
+              <th>Q4_K_M @ 8K ctx</th>
+              <th>License</th>
+              <th>Tool calling</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel seal-section" aria-labelledby="seal-heading">
+      <h2 id="seal-heading">Seal cryptographic model spec sheet</h2>
+      <p>Lock the current model and quantization calculation into a tamper-evident SHA-256 and ECDSA P-256 datasheet receipt directly in your browser.</p>
+      <form id="seal-spec-form" class="seal-form-row">
+        <div class="field">
+          <label for="seal-label">Spec sheet label</label>
+          <input id="seal-label" type="text" maxlength="80" placeholder="e.g. Local Coding Workstation Spec Q1">
+        </div>
+        <button type="submit" class="btn-primary">Seal spec sheet</button>
+      </form>
+      <p id="seal-error" class="form-error" role="alert" hidden></p>
+
+      <div id="latest-seal-card" class="seal-card" hidden>
+        <div><strong>Receipt <span id="seal-receipt-id"></span>:</strong> <span id="seal-receipt-summary"></span></div>
+        <code id="seal-receipt-hash" class="hash-code"></code>
+        <div class="verify-actions">
+          <button type="button" id="verify-seal-intact" class="btn-secondary">Verify signature intact</button>
+          <button type="button" id="verify-seal-tamper" class="btn-secondary">Simulate 1-byte tamper</button>
+        </div>
+        <div id="seal-verify-output" class="verify-banner" hidden></div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ModelSpec Atlas</h2>
+      <p>Ask our two-agent specification network to calculate exact VRAM footprints, compare quantization formats for your GPU memory cap, update the datasheet view, or seal a verifiable spec sheet.</p>
+      <p class="assistant-note">Your messages and this page's datasheet state go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <footer class="atlas-footer">
+      <div id="atlas-scope-note">ModelSpec Atlas publishes verified open-weight architectural specs only. It does not sell hardware, host model weights, or quote live retail GPU inventory.</div>
+      <div>Hardware &amp; TCO companion: <a id="companion-studio-link" href="https://localrig-studio.vercel.app/">LocalRig Studio</a></div>
+    </footer>
+  </main>
+</body>
+</html>
