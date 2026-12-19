@@ -11,22 +11,32 @@
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <main class="atlas-shell">
-    <header class="atlas-header">
+  <header class="atlas-masthead">
+    <div class="atlas-masthead-inner">
       <div>
         <h1>ModelSpec Atlas</h1>
         <p class="atlas-subtitle">Independent open-weight model architecture &amp; quantization datasheet oracle. Every VRAM figure is computed deterministically in your browser from published parameter, layer, and KV-head specs — zero API key required.</p>
       </div>
       <div class="atlas-meta">
         <span class="meta-chip" id="atlas-version-tag">Datasheet v1</span>
-        <span class="meta-chip">Public bridge: 3 read actions</span>
-        <span class="meta-chip">MVP Profile 0.3</span>
+        <span class="meta-chip meta-chip-open">Open peer bridge: 3 reads (*)</span>
+        <span class="meta-chip">OAW MVP 0.3</span>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <main class="atlas-shell">
+    <nav class="quick-jump-bar" aria-label="Featured model architectures">
+      <span class="jump-label">Inspect architecture:</span>
+      <button type="button" class="jump-btn" data-jump-model="qwen3-32b">Qwen3-32B (Dense)</button>
+      <button type="button" class="jump-btn" data-jump-model="qwen3-30b-a3b">Qwen3-30B-A3B (Sparse MoE)</button>
+      <button type="button" class="jump-btn" data-jump-model="llama-4-scout-109b">Llama-4-Scout 109B (16E MoE)</button>
+      <button type="button" class="jump-btn" data-jump-model="deepseek-v3-671b">DeepSeek-V3 671B (MLA)</button>
+    </nav>
 
     <section class="atlas-grid" aria-label="Interactive model memory calculator">
       <aside class="panel panel-tinted">
-        <h2>Configuration</h2>
+        <h2>Datasheet parameters</h2>
         <div class="field-stack">
           <div class="field">
             <label for="atlas-model">Open-weight model</label>
@@ -53,12 +63,22 @@
             <input id="atlas-vram-budget" type="number" min="8" max="512" step="4" value="24">
           </div>
         </div>
+
+        <div class="peer-interop-box">
+          <strong>Callable by any Open Agentic Website</strong>
+          <div>Add this peer network URL to your agent's <code>tools</code> list to query live VRAM specs via our public read-only action bridge:</div>
+          <code id="atlas-network-url-display">https://modelspec-atlas.vercel.app/modelspec_atlas</code>
+        </div>
       </aside>
 
       <div class="panel">
-        <h2>Memory footprint breakdown</h2>
+        <div class="spotlight-bar">
+          <div class="spotlight-title" id="spotlight-model-name">Qwen3-32B</div>
+          <div class="spotlight-meta" id="spotlight-model-meta">Dense · 32.8B params · Apache-2.0</div>
+        </div>
+
         <div class="kpi-strip">
-          <div class="kpi">
+          <div class="kpi kpi-primary">
             <div class="kpi-label">Total VRAM required</div>
             <div class="kpi-value" id="metric-total-vram">—</div>
           </div>

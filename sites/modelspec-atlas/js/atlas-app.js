@@ -203,6 +203,19 @@ class AtlasPage {
         this.renderVerifyStatus(out);
       });
     }
+
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        for (const btn of document.querySelectorAll("button[data-jump-model]")) {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-jump-model");
+            if (id) this.selectModelView({ modelId: id });
+          });
+        }
+      } catch {
+        // Node DOM stand-in does not support attribute selectors.
+      }
+    }
   }
 
   renderVerifyStatus(out) {
@@ -250,6 +263,11 @@ class AtlasPage {
     this.setText("metric-recommended-tier", vram.recommendedTier);
     this.setText("metric-best-quant", snap.highestQualityFit ? `${snap.highestQualityFit} fits ${snap.targetVramGb} GB` : `No quant fits ${snap.targetVramGb} GB`);
     this.setText("atlas-version-tag", `Datasheet v${snap.version}`);
+    this.setText("spotlight-model-name", vram.modelName);
+    this.setText(
+      "spotlight-model-meta",
+      `${vram.architecture} · ${vram.totalParamsB}B total (${vram.activeParamsB}B active) · ${vram.kvBytesPerToken.toLocaleString("en-US")} B/tok KV · ${vram.license}`,
+    );
 
     this.renderMemoryChart(snap);
     this.renderQuantTable(snap);

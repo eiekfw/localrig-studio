@@ -12,53 +12,87 @@
   <script type="module" src="./site.js"></script>
 </head>
 <body>
+  <header class="instrument-masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="brand-cluster">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="7" y1="9" x2="17" y2="9"></line>
+              <line x1="7" y1="13" x2="13" y2="13"></line>
+              <circle cx="16.5" cy="14.5" r="1.5" fill="#4ade80" stroke="none"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>LocalRig Studio</h1>
+            <p class="studio-lead">Hardware telemetry bench for local LLM workstations. Compute deterministic VRAM, GQA/MoE KV-cache, roofline tok/s, and 36-month cloud break-even right in your browser while your budget cap and electricity tariff remain locked inside browser-local <code>sly_data</code>.</p>
+          </div>
+        </div>
+        <div class="status-pills">
+          <span class="spec-pill" id="studio-version-tag">Build v1</span>
+          <span class="spec-pill spec-pill-vault"><span class="led-dot" aria-hidden="true"></span>sly_data vault: local only</span>
+          <span class="spec-pill">OAW MVP 0.3</span>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" aria-label="Active rig telemetry summary">
+        <div class="tele-cell">
+          <div class="tele-label">Total hardware capex</div>
+          <div class="tele-num" id="kpi-capex">—</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">Roofline decode speed</div>
+          <div class="tele-num tele-num-accent" id="kpi-tok-s">—</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">Cloud API break-even</div>
+          <div class="tele-num" id="kpi-breakeven">—</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label">36-month net savings</div>
+          <div class="tele-num" id="kpi-savings">—</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
   <main class="studio-shell">
-    <header class="studio-topbar">
-      <div>
-        <h1>LocalRig Studio</h1>
-        <p class="studio-lead">Design local LLM workstations with deterministic VRAM, KV-cache, and roofline throughput physics. Your budget cap, electricity rate, and project codename stay inside browser-local <code>sly_data</code> — zero API key needed for the workbench, optional BYOK for the three-agent network.</p>
-      </div>
-      <div class="status-pills">
-        <span class="spec-pill" id="studio-version-tag">Build v1</span>
-        <span class="spec-pill spec-pill-vault">sly_data vault: local only</span>
-        <span class="spec-pill">MVP Profile 0.3</span>
-      </div>
-    </header>
+    <nav class="preset-ribbon" aria-label="Quick workstation presets">
+      <span class="preset-title">Load benchmark preset:</span>
+      <button type="button" class="preset-btn" data-preset="solo-5090">Solo Coder · 1× RTX 5090 + Qwen3-32B</button>
+      <button type="button" class="preset-btn" data-preset="dual-3090">Value Dual · 2× RTX 3090 + Llama-3.3-70B</button>
+      <button type="button" class="preset-btn" data-preset="studio-256">Silent Frontier · Mac Studio 256GB + Qwen3-235B MoE</button>
+      <button type="button" class="preset-btn preset-btn-warn" data-preset="oom-stress">VRAM Spill Test · 1× RTX 4090 + 70B</button>
+    </nav>
 
     <section class="workbench-grid" aria-label="Local AI workstation workbench">
       <div class="stack-col">
-        <div class="bench-panel">
-          <h2>Rig chassis &amp; VRAM allocation blueprint</h2>
-          <div class="kpi-grid">
-            <div class="kpi-box">
-              <div class="kpi-label">Hardware capex</div>
-              <div class="kpi-num" id="kpi-capex">—</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label">Est. decode speed</div>
-              <div class="kpi-num" id="kpi-tok-s">—</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label">Cloud break-even</div>
-              <div class="kpi-num" id="kpi-breakeven">—</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label">36-mo net savings</div>
-              <div class="kpi-num" id="kpi-savings">—</div>
-            </div>
+        <div class="bench-panel bench-panel-plate">
+          <div class="panel-head">
+            <h2>Rig chassis &amp; calibrated VRAM allocation blueprint</h2>
+            <span class="panel-tag">Deterministic physics · Zero key</span>
           </div>
-          <div id="rig-blueprint-host"></div>
+          <div class="blueprint-frame">
+            <div id="rig-blueprint-host"></div>
+          </div>
         </div>
 
         <div class="bench-panel">
-          <h2>36-month local hardware vs cloud API TCO curve</h2>
+          <div class="panel-head">
+            <h2>36-month local hardware vs cloud API break-even</h2>
+            <span class="panel-tag">Computed locally with vault tariff</span>
+          </div>
           <div id="tco-curve-host"></div>
           <p id="tco-monthly-line" class="tco-summary-line"></p>
         </div>
 
         <div class="bench-panel">
-          <h2>Seal cryptographic hardware build dossier</h2>
-          <p class="peer-meta">Lock the current rig configuration, VRAM physics verdict, and break-even projection into a browser-signed Web Crypto SHA-256 + ECDSA P-256 receipt.</p>
+          <div class="panel-head">
+            <h2>Seal cryptographic hardware build dossier</h2>
+            <span class="panel-tag">Web Crypto SHA-256 + ECDSA P-256</span>
+          </div>
+          <p class="peer-meta">Lock the active rig BOM, VRAM verdict, and 36-month TCO projection into an offline-verifiable signature receipt directly inside this tab.</p>
           <form id="seal-dossier-form" class="seal-row">
             <div class="field">
               <label for="dossier-title">Build dossier title</label>
@@ -81,8 +115,11 @@
         </div>
 
         <div class="bench-panel component-demo">
-          <h2>Open-source <code>&lt;rig-fit-badge&gt;</code> community Web Component</h2>
-          <p class="peer-meta">Drop-in zero-dependency Shadow DOM badge powered by <code>@localrig/vram-physics</code>. Synced live with your selection above:</p>
+          <div class="panel-head">
+            <h2>Reusable <code>&lt;rig-fit-badge&gt;</code> community Web Component</h2>
+            <span class="panel-tag">MIT · @localrig/vram-physics</span>
+          </div>
+          <p class="peer-meta">Drop-in zero-dependency Shadow DOM badge synchronized live with your rig selection above:</p>
           <div>
             <rig-fit-badge id="live-rig-badge" model-name="Qwen3-32B" params-b="32.8" layers="64" kv-heads="8" head-dim="128" quant="Q4_K_M" context="32768" vram-gb="32" bandwidth-gbs="1792" gpu-name="NVIDIA RTX 5090"></rig-fit-badge>
           </div>
@@ -92,8 +129,11 @@
       </div>
 
       <aside class="stack-col">
-        <div class="bench-panel">
-          <h2>Hardware &amp; workload controls</h2>
+        <div class="bench-panel bench-panel-plate">
+          <div class="panel-head">
+            <h2>Hardware &amp; workload controls</h2>
+            <span class="panel-tag">8 silicon profiles</span>
+          </div>
           <div class="controls-grid">
             <div class="field field-full">
               <label for="rig-hardware">Accelerator / unified system</label>
@@ -137,40 +177,67 @@
         </div>
 
         <div class="bench-panel vault-panel">
-          <h2>Browser-local private vault (<code>sly_data</code>)</h2>
-          <div class="vault-badge-row">
-            <span class="vault-status-chip" id="vault-budget-status">—</span>
-            <span class="vault-status-chip" id="vault-power-status">—</span>
+          <div class="vault-banner">
+            <h2>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              Browser-local vault (<code>sly_data</code>)
+            </h2>
           </div>
-          <p class="peer-meta">Stored strictly in browser memory. Used locally by deterministic TCO code; deny-by-default rules block these fields from crossing origins to peer sites.</p>
-          <form id="private-vault-form" class="controls-grid">
-            <div class="field">
-              <label for="vault-budget">Private budget cap ($)</label>
-              <input id="vault-budget" type="number" min="500" max="100000" step="100" value="4000">
+          <div class="vault-body">
+            <div class="vault-badge-row">
+              <span class="vault-status-chip" id="vault-budget-status">—</span>
+              <span class="vault-status-chip" id="vault-power-status">—</span>
             </div>
-            <div class="field">
-              <label for="vault-rate">Power rate ($/kWh)</label>
-              <input id="vault-rate" type="number" min="0.01" max="2.0" step="0.01" value="0.16">
+            <div class="egress-boundary">
+              <div class="egress-box egress-locked">
+                <strong>Stays in browser</strong>
+                Budget cap, $/kWh, max W, codename
+              </div>
+              <div class="egress-box egress-public">
+                <strong>Cross-origin query</strong>
+                Model ID, quant, context only
+              </div>
             </div>
-            <div class="field">
-              <label for="vault-watts">Max load ceiling (W)</label>
-              <input id="vault-watts" type="number" min="100" max="4000" step="25" value="850">
-            </div>
-            <div class="field">
-              <label for="vault-codename">Private codename</label>
-              <input id="vault-codename" type="text" maxlength="60" value="Internal-Local-Lab">
-            </div>
-            <div class="field field-full">
-              <button type="submit" class="btn-primary">Save private vault locally</button>
-            </div>
-          </form>
-          <p id="vault-error" class="form-error" role="alert" hidden></p>
-          <p id="vault-saved-note" class="vault-note" role="status"></p>
+            <form id="private-vault-form" class="controls-grid">
+              <div class="field">
+                <label for="vault-budget">Private budget cap ($)</label>
+                <input id="vault-budget" type="number" min="500" max="100000" step="100" value="4000">
+              </div>
+              <div class="field">
+                <label for="vault-rate">Power rate ($/kWh)</label>
+                <input id="vault-rate" type="number" min="0.01" max="2.0" step="0.01" value="0.16">
+              </div>
+              <div class="field">
+                <label for="vault-watts">Max load ceiling (W)</label>
+                <input id="vault-watts" type="number" min="100" max="4000" step="25" value="850">
+              </div>
+              <div class="field">
+                <label for="vault-codename">Private codename</label>
+                <input id="vault-codename" type="text" maxlength="60" value="Internal-Local-Lab">
+              </div>
+              <div class="field field-full">
+                <button type="submit" class="btn-primary">Save private vault locally</button>
+              </div>
+            </form>
+            <p id="vault-error" class="form-error" role="alert" hidden></p>
+            <p id="vault-saved-note" class="vault-note" role="status"></p>
+          </div>
         </div>
 
         <div class="bench-panel peer-panel">
-          <h2>Federated peer oracle (second origin)</h2>
-          <p class="peer-meta">For extended open-weight catalogs (such as DeepSeek-V3 671B MLA or Gemma-3-12B) and full 7-tier quantization tables, our assistant asks <a id="peer-atlas-link" href="https://modelspec-atlas.vercel.app/">ModelSpec Atlas</a> after showing you an explicit Consent Card (&lt;140 chars, zero private vault data).</p>
+          <div class="panel-head">
+            <h2>Cross-origin federation</h2>
+            <span class="panel-tag">Second origin</span>
+          </div>
+          <div class="federation-diagram" aria-hidden="true">
+            <div class="fed-node">LocalRig Studio</div>
+            <div class="fed-gate">Consent Card</div>
+            <div class="fed-node fed-node-peer">ModelSpec Atlas</div>
+          </div>
+          <p class="peer-meta">For extended open-weight catalogs (such as DeepSeek-V3 671B MLA or Gemma-3-12B) and 7-tier quantization tables, our assistant asks <a id="peer-atlas-link" href="https://modelspec-atlas.vercel.app/">ModelSpec Atlas</a> after showing you an explicit Consent Card (&lt;140 chars, zero private vault data).</p>
           <button type="button" id="probe-peer-btn" class="btn-outline">Inspect live ModelSpec Atlas manifest</button>
           <div id="peer-probe-output" class="peer-probe-box" hidden></div>
         </div>

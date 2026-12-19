@@ -290,6 +290,26 @@ class StudioPage {
     if (probeBtn) {
       probeBtn.addEventListener("click", () => this.probePeerManifest());
     }
+
+    // 1-click hardware benchmark presets (safe in DOM stand-ins via optional chaining)
+    const PRESETS = {
+      "solo-5090": { hardwareId: "rtx-5090", gpuCount: 1, modelId: "qwen3-32b", quant: "Q4_K_M", kvQuant: "FP16", contextLength: 32768, psuWatts: 1000, monthlyTokensMillions: 80 },
+      "dual-3090": { hardwareId: "rtx-3090", gpuCount: 2, modelId: "llama-3.3-70b", quant: "Q4_K_M", kvQuant: "Q8_0", contextLength: 16384, psuWatts: 1200, monthlyTokensMillions: 120 },
+      "studio-256": { hardwareId: "mac-studio-m3-ultra-256", gpuCount: 1, modelId: "qwen3-235b-a22b", quant: "Q4_K_M", kvQuant: "Q8_0", contextLength: 32768, monthlyTokensMillions: 100 },
+      "oom-stress": { hardwareId: "rtx-4090", gpuCount: 1, modelId: "llama-3.3-70b", quant: "Q4_K_M", kvQuant: "FP16", contextLength: 16384, psuWatts: 850, monthlyTokensMillions: 60 },
+    };
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        for (const btn of document.querySelectorAll("button[data-preset]")) {
+          btn.addEventListener("click", () => {
+            const preset = PRESETS[btn.getAttribute("data-preset")];
+            if (preset) this.configureRig(preset);
+          });
+        }
+      } catch {
+        // Node DOM stand-in intentionally does not support arbitrary attribute selectors.
+      }
+    }
   }
 
   async probePeerManifest() {
