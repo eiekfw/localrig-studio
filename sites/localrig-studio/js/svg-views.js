@@ -40,9 +40,9 @@ export function renderRigBlueprintSvg(host, fit) {
   svg.append(el("rect", { x: 0, y: 0, width, height, rx: 6, fill: "#f7f9fb", stroke: "#cbd5e1" }));
   svg.append(el("rect", { x: 1, y: 1, width: width - 2, height: height - 2, rx: 5, fill: "url(#draft-grid)" }));
 
-  // Header strip inside schematic
-  svg.append(el("text", { x: 18, y: 26, fill: "#11161c", "font-size": 13, "font-weight": 700 },
-    `${fit.gpuCount > 1 ? `${fit.gpuCount}× ` : ""}${fit.hardwareName}  |  ${fit.vram.modelName} (${fit.vram.quant})`));
+  // Header strip inside schematic (compact font so long unified-memory names never touch status pill)
+  const rigTitle = `${fit.gpuCount > 1 ? `${fit.gpuCount}× ` : ""}${fit.hardwareName.replace(" (256GB Unified)", " 256GB").replace(" (128GB Unified)", " 128GB")}  |  ${fit.vram.modelName} (${fit.vram.quant})`;
+  svg.append(el("text", { x: 18, y: 26, fill: "#11161c", "font-size": 11.5, "font-weight": 700 }, rigTitle));
 
   const statusColors = {
     fits_comfortably: { bg: "#dcfce7", fg: "#166534", stroke: "#86efac" },
@@ -196,9 +196,12 @@ export function renderTcoCurveSvg(host, tco) {
     const bx = xOf(pt.month);
     const by = yOf(pt.localCumulativeUsd);
     svg.append(el("circle", { cx: bx, cy: by, r: 5, fill: "#157347", stroke: "#ffffff", "stroke-width": 2 }));
+    const labelX = Math.min(width - 142, bx + 8);
+    const labelY = Math.min(pad.top + plotH - 8, by + 20);
+    svg.append(el("rect", { x: labelX - 4, y: labelY - 11, width: 118, height: 15, rx: 3, fill: "#ffffff", opacity: 0.92 }));
     svg.append(el("text", {
-      x: Math.min(width - 130, bx + 8),
-      y: Math.max(pad.top + 12, by - 8),
+      x: labelX,
+      y: labelY,
       fill: "#157347",
       "font-size": 11,
       "font-weight": 700,
