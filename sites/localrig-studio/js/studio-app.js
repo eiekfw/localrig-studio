@@ -411,11 +411,14 @@ class StudioPage {
       badge.setAttribute("kv-heads", String(model.kvHeads));
       badge.setAttribute("head-dim", String(model.headDim));
       badge.setAttribute("quant", fit.vram.quant);
+      badge.setAttribute("kv-quant", fit.vram.kvQuant);
       badge.setAttribute("context", String(fit.vram.contextLength));
       badge.setAttribute("vram-gb", String(hardware.vramGb));
       badge.setAttribute("bandwidth-gbs", String(hardware.bandwidthGbS));
       badge.setAttribute("gpu-name", hardware.name);
       badge.setAttribute("gpu-count", String(fit.gpuCount));
+      badge.setAttribute("is-unified", String(Boolean(hardware.isUnified)));
+      badge.setAttribute("usable-ratio", String(hardware.usableMemoryRatio ?? (hardware.isUnified ? 0.78 : 0.95)));
     }
 
     // Sealed dossier card

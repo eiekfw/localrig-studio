@@ -65,11 +65,14 @@ export class RigFitBadge extends HTMLElement {
     "kv-heads",
     "head-dim",
     "quant",
+    "kv-quant",
     "context",
     "vram-gb",
     "bandwidth-gbs",
     "gpu-name",
     "gpu-count",
+    "is-unified",
+    "usable-ratio",
   ];
 
   constructor() {
@@ -95,17 +98,22 @@ export class RigFitBadge extends HTMLElement {
       kvHeads: Number(this.getAttribute("kv-heads") || 8),
       headDim: Number(this.getAttribute("head-dim") || 128),
     };
+    const isUnified = this.getAttribute("is-unified") === "true";
+    const usableAttr = this.getAttribute("usable-ratio");
     const hardware = {
       id: "embedded-gpu",
       name: this.getAttribute("gpu-name") || "RTX 4090",
       vramGb: Number(this.getAttribute("vram-gb") || 24),
       bandwidthGbS: Number(this.getAttribute("bandwidth-gbs") || 1008),
-      tdpW: 450,
+      tdpW: isUnified ? 195 : 450,
       streetPriceUsd: 1799,
-      maxCount: 4,
+      isUnified,
+      usableMemoryRatio: usableAttr ? Number(usableAttr) : (isUnified ? 0.78 : 0.95),
+      maxCount: isUnified ? 1 : 4,
     };
-    const gpuCount = Number(this.getAttribute("gpu-count") || 1);
+    const gpuCount = isUnified ? 1 : Number(this.getAttribute("gpu-count") || 1);
     const quant = this.getAttribute("quant") || "Q4_K_M";
+    const kvQuant = this.getAttribute("kv-quant") || "FP16";
     const contextLength = Number(this.getAttribute("context") || 8192);
 
     const root = this.shadowRoot;
@@ -115,7 +123,7 @@ export class RigFitBadge extends HTMLElement {
     root.append(style);
 
     try {
-      const fit = evaluateRigFit(hardware, model, { quant, contextLength, gpuCount });
+      const fit = evaluateRigFit(hardware, model, { quant, kvQuant, contextLength, gpuCount });
       const wrap = document.createElement("div");
       wrap.className = `badge ${fit.fitStatus}`;
       wrap.setAttribute("role", "status");

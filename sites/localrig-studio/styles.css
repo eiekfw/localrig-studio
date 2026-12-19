@@ -235,6 +235,7 @@ body {
 .stack-col {
   display: grid;
   gap: 20px;
+  min-width: 0;
 }
 
 .bench-panel {
@@ -243,6 +244,8 @@ body {
   border-radius: 7px;
   padding: 20px 22px;
   position: relative;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .bench-panel-plate {
@@ -603,10 +606,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .snippet-pre {
   margin: 0;
+  max-width: 100%;
   padding: 10px 12px;
   border-radius: 5px;
   border: 1px solid var(--border);
@@ -615,6 +620,8 @@ body {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .studio-footer {
