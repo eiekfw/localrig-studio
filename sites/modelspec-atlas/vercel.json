@@ -1,5 +1,11 @@
 {
   "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ],
   "headers": [
     {
       "source": "/(agent-manifest\\.json|modelspec_atlas\\.network\\.json|links\\.json|agent-mcp\\.json)",

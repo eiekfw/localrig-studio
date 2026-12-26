@@ -41,13 +41,14 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors and peer agent sites inspect published open-weight LLM architectures, calculate exact weights and KV-cache VRAM requirements, compare quantization tiers, and seal verifiable spec sheets.\n{grounding_rules}\nHow to work:\n- Call website_get_atlas_catalog first whenever you need model IDs, licenses, page facts, or the latest version and totalRequiredGb before sealing.\n- Call website_calculate_model_vram for single-configuration VRAM calculations.\n- Delegate multi-quantization trade-off questions or VRAM-budget fitting comparisons to quant_analyst.\n- Call website_select_model_view only when the visitor asks to update the page workbench.\n- Before calling website_seal_model_spec_sheet, read website_get_atlas_catalog in the same turn so expectedVersion and expectedTotalGb match.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors and peer agent sites inspect published open-weight LLM architectures, calculate exact weights and KV-cache VRAM requirements, compare quantization tiers, and seal verifiable spec sheets.\n{grounding_rules}\nHow to work:\n- Call website_get_atlas_catalog first whenever you need model IDs, licenses, page facts, or the latest version and totalRequiredGb before sealing.\n- Call website_calculate_model_vram for single-configuration VRAM calculations.\n- Delegate multi-quantization trade-off questions or VRAM-budget fitting comparisons to quant_analyst.\n- Call website_select_model_view only when the visitor asks to update the page workbench.\n- Before calling website_seal_model_spec_sheet on this page, read website_get_atlas_catalog in the same turn so expectedVersion and expectedTotalGb match.\n- When called from an allowed partner site and asked to seal a spec sheet, call website_seal_peer_spec_sheet (never ask for personal details; ModelSpec Atlas opens its own confirmation window).\n{cruse_rules}\n",
       "tools": [
         "quant_analyst",
         "website_get_atlas_catalog",
         "website_calculate_model_vram",
         "website_select_model_view",
-        "website_seal_model_spec_sheet"
+        "website_seal_model_spec_sheet",
+        "website_seal_peer_spec_sheet"
       ]
     },
     {
@@ -89,6 +90,10 @@
     {
       "name": "website_seal_model_spec_sheet",
       "toolbox": "website_seal_model_spec_sheet"
+    },
+    {
+      "name": "website_seal_peer_spec_sheet",
+      "toolbox": "website_seal_peer_spec_sheet"
     },
     {
       "name": "website_compare_quantizations",

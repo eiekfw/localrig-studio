@@ -5,43 +5,47 @@
       "name": "localrig_studio",
       "front_man": "rig_architect",
       "hocon": "./localrig_studio.network.json",
-      "description": "Size local AI GPUs and unified-memory workstations, check 36-month local-vs-cloud TCO against your browser-local private vault, consult ModelSpec Atlas across origins, and seal verified SHA-256 build dossiers.",
+      "description": "Size local AI GPUs and unified-memory workstations, compare rigs on cost vs speed, check 36-month local-vs-cloud TCO against your browser-local private vault, consult ModelSpec Atlas, Pricing Beacon, and CarbonPulse Oracle across origins, and seal verified SHA-256 build dossiers.",
       "tags": [
         "agentified-website",
         "local-ai",
         "hardware-sizing",
         "vram-physics",
-        "tco"
+        "tco",
+        "federated-mesh"
       ],
       "sample_queries": [
-        "Can a single RTX 5090 run Qwen3-32B at Q4_K_M with 32768 context, and what decode tok/s should I expect?",
+        "Compare a single RTX 5090 vs 2x RTX 3090 for Llama-3.3-70B-Instruct at Q4_K_M with 16384 context.",
         "Does a Mac Studio M3 Ultra 256GB running Qwen3-235B-A22B fit my private budget and beat cloud API spend over 36 months?",
-        "Switch the workbench to 2x RTX 3090 with Llama-3.3-70B-Instruct at Q4_K_M and 16384 context.",
         "Ask ModelSpec Atlas how much VRAM DeepSeek-V3 671B MLA needs at Q4_K_M with 32768 context.",
-        "Seal the current workstation build as 'Local Coding Rig v1'.",
-        "Can you order these GPUs from a retailer for me?"
+        "Ask Pricing Beacon for live cloud API pricing on Qwen3 or Llama 70B models, then recompute my local break-even.",
+        "Ask CarbonPulse Oracle for current grid carbon intensity and estimate the carbon footprint of my active rig.",
+        "Seal the current workstation build as 'Local Coding Rig v2'."
       ]
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://localrig-studio.vercel.app/api/v1",
+    "publisher_funded": true,
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://modelspec-atlas.vercel.app"
+    "https://modelspec-atlas.vercel.app",
+    "https://pricing-beacon-hub.github.io",
+    "https://carbonpulse-oracle-262249810904.us-central1.run.app"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees on a consent card. Private vault sly_data never crosses origins."
+    "note": "Calls only the three partner sites in allowed_peers (ModelSpec Atlas, Pricing Beacon, and CarbonPulse Oracle) after the visitor agrees on a consent card. Private vault sly_data never crosses origins."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "localrig_studio",
     "front_man": "rig_architect",
     "available": false,
-    "reason": "This is a static bundle; a public MCP facade requires an application host."
+    "reason": "LocalRig Studio runs in-browser; its companion ModelSpec Atlas publishes a public Streamable HTTP /mcp server."
   },
   "theme": {
     "primary": "#0d5c75"
@@ -79,6 +83,7 @@
     "agentTools": [
       "get_studio_state",
       "evaluate_rig",
+      "compare_rigs",
       "configure_rig",
       "evaluate_tco_with_vault",
       "seal_build_dossier"

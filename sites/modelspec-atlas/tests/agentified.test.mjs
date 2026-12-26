@@ -154,6 +154,11 @@ test("manifest actions match local-only registrations and bridge shares only pub
   }
   for (const name of loaded.manifest.actions.agentTools) {
     const entry = registered.get(name);
+    if (name === "seal_peer_spec_sheet") {
+      // Cross-origin write window lives exclusively in bridge/bridge-actions.js, not on the local page
+      assert.equal(entry, undefined);
+      continue;
+    }
     assert.ok(entry, `${name} not registered`);
     assert.equal(entry.availability, "local-only");
     if (entry.effect === "write") {
@@ -161,11 +166,21 @@ test("manifest actions match local-only registrations and bridge shares only pub
     }
   }
   const shared = await AtlasSiteTest.bridgeActions();
-  assert.deepEqual([...shared.keys()].sort(), ["calculate_model_vram", "compare_quantizations", "get_atlas_catalog"]);
+  assert.deepEqual(
+    [...shared.keys()].sort(),
+    ["calculate_model_vram", "compare_quantizations", "get_atlas_catalog", "seal_peer_spec_sheet"],
+  );
   for (const def of shared.values()) {
-    assert.equal(def.effect, "read");
     assert.equal(def.availability, "bridge");
-    assert.deepEqual(def.callerOrigins, ["*"]);
+    if (def.name === "seal_peer_spec_sheet") {
+      assert.equal(def.effect, "irreversible");
+      assert.equal(def.confirmsInWindow, true);
+      assert.deepEqual(def.callerOrigins, ["https://localrig-studio.vercel.app"]);
+      assert.ok(!def.callerOrigins.includes("*"), "Cross-origin write must never allow wildcard '*'");
+    } else {
+      assert.equal(def.effect, "read");
+      assert.deepEqual(def.callerOrigins, ["*"]);
+    }
   }
 });
 
@@ -297,4 +312,66 @@ test("partner-origin action gets runtime dialog and bundled forms with seal run 
     }),
   ];
   await assert.rejects(registry.execute(bundled, AssistantMount.review, "test-bundle"), /needs its own confirmation/);
+});
+
+
+test("public /mcp JSON-RPC handler serves initialize, tools/list, and exact VRAM parity with AtlasStore", async () => {
+  const { default: mcpHandler } = await import("../api/mcp.mjs");
+
+  const invoke = async (method, body = null) => {
+    const headers = {};
+    let status = 200;
+    let payload = "";
+    const req = { method, headers: {}, body };
+    const res = {
+      setHeader(k, v) { headers[k.toLowerCase()] = v; },
+      set statusCode(s) { status = s; },
+      get statusCode() { return status; },
+      end(chunk = "") { payload += String(chunk); },
+    };
+    await mcpHandler(req, res);
+    return { status, headers, json: payload ? JSON.parse(payload) : null };
+  };
+
+  const init = await invoke("POST", { jsonrpc: "2.0", id: 1, method: "initialize" });
+  assert.equal(init.status, 200);
+  assert.equal(init.headers["access-control-allow-origin"], "*");
+  assert.equal(init.json.result.serverInfo.name, "modelspec-atlas-mcp");
+
+  const listed = await invoke("POST", { jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.deepEqual(listed.json.result.tools.map((t) => t.name).sort(), [
+    "calculate_model_vram",
+    "compare_quantizations",
+    "get_atlas_catalog",
+  ]);
+
+  const call = await invoke("POST", {
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: {
+      name: "calculate_model_vram",
+      arguments: { modelId: "deepseek-v3-671b", quant: "Q4_K_M", kvQuant: "FP16", contextLength: 32768 },
+    },
+  });
+  const mcpVram = call.json.result.structuredContent;
+  const storeVram = AtlasApp.page.store.computeVram({
+    modelId: "deepseek-v3-671b",
+    quant: "Q4_K_M",
+    kvQuant: "FP16",
+    contextLength: 32768,
+  });
+  assert.equal(mcpVram.ok, true);
+  assert.equal(mcpVram.totalRequiredGb, storeVram.totalRequiredGb);
+  assert.equal(mcpVram.kvCacheGb, storeVram.kvCacheGb);
+});
+
+test("publisher-funded manifest split and A2A agent-card.json are valid", async () => {
+  const loaded = await AtlasSiteTest.load();
+  assert.equal(loaded.manifest.llm_router.publisher_funded, true);
+  assert.notEqual(loaded.manifest.llm_router.base_url, loaded.manifest.llm_router.byok_router);
+  assert.equal(loaded.manifest.agent_mcp.available, true);
+  const card = JSON.parse(await readFile(new URL("../.well-known/agent-card.json", import.meta.url), "utf8"));
+  assert.equal(card.interfaces.mcp.url, "https://modelspec-atlas.vercel.app/mcp");
+  assert.equal(card.capabilities.crossOriginWriteWindow, true);
 });

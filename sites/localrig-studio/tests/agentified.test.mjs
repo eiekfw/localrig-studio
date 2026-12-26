@@ -331,3 +331,84 @@ test("consent card focuses title then returns focus to chat", async () => {
   resolveCard("allow");
   assert.equal(await pending, "allow");
 });
+
+
+test("v2 upgrades: compare_rigs tool, Pareto frontier non-domination, 3-peer federation, A2A card, and proxy guardrails", async () => {
+  const loaded = await StudioSiteTest.load();
+  const registry = await StudioSiteTest.registry();
+  const ctx = StudioSiteTest.context(loaded, registry, new ScriptedModel([]), async () => true);
+
+  // 3-peer closed federation allowlist + publisher_funded router split
+  assert.deepEqual(loaded.manifest.allowed_peers, [
+    "https://modelspec-atlas.vercel.app",
+    "https://pricing-beacon-hub.github.io",
+    "https://carbonpulse-oracle-262249810904.us-central1.run.app",
+  ]);
+  assert.equal(loaded.manifest.llm_router.publisher_funded, true);
+  assert.notEqual(loaded.manifest.llm_router.base_url, loaded.manifest.llm_router.byok_router);
+
+  // compare_rigs tool runs via hardware_engineer
+  const cmpTool = await StudioSiteTest.toolForAgent(loaded, ctx, "hardware_engineer", "compare_rigs");
+  assert.ok(cmpTool, "hardware_engineer must have website_compare_rigs");
+  const cmpRes = await dispatchToolCall(ctx, cmpTool, {
+    hardwareIdA: "rtx-5090",
+    gpuCountA: 1,
+    hardwareIdB: "rtx-3090",
+    gpuCountB: 2,
+    modelId: "llama-3.3-70b",
+    quant: "IQ4_XS",
+    kvQuant: "Q4_0",
+    contextLength: 16384,
+  }, null, []);
+  assert.equal(cmpRes.status, "succeeded");
+  assert.equal(cmpRes.result.ok, true);
+  assert.equal(cmpRes.result.rigA.fitStatus, "partial_offload");
+  assert.equal(cmpRes.result.rigB.fitStatus, "tight_fit");
+  assert.ok(cmpRes.result.deltas.usableVramDeltaGb > 10);
+
+  // Pareto frontier solver marks non-dominated fitting rigs accurately
+  const pareto = StudioApp.page.store.computeParetoFrontier({
+    modelId: "qwen3-32b",
+    quant: "Q4_K_M",
+    kvQuant: "FP16",
+    contextLength: 32768,
+  });
+  assert.equal(pareto.ok, true);
+  assert.ok(pareto.points.length >= 8);
+  const optimal = pareto.points.filter((p) => p.isParetoOptimal);
+  assert.ok(optimal.length >= 2, "Expected multiple Pareto-optimal fitting rigs for Qwen3-32B");
+  assert.ok(optimal.every((p) => p.fitsInVram));
+
+  // A2A agent card check
+  const card = JSON.parse(await readFile(new URL("../.well-known/agent-card.json", import.meta.url), "utf8"));
+  assert.equal(card.interfaces.openAgenticWeb.networkUrl, "https://localrig-studio.vercel.app/localrig_studio");
+  assert.equal(card.capabilities.publisherFundedDefaultInference, true);
+
+  // Publisher-funded proxy rejects disallowed origin and disallowed model cleanly
+  const { default: proxyHandler } = await import("../api/v1/chat/completions.mjs");
+  const runProxy = async (headers, body) => {
+    const outHeaders = {};
+    let status = 200;
+    let text = "";
+    process.env.NEBIUS_API_KEY = "test-placeholder-never-called";
+    await proxyHandler(
+      { method: "POST", headers, body, socket: { remoteAddress: "127.0.0.1" } },
+      {
+        setHeader(k, v) { outHeaders[k.toLowerCase()] = v; },
+        set statusCode(s) { status = s; },
+        get statusCode() { return status; },
+        end(c = "") { text += String(c); },
+      },
+    );
+    delete process.env.NEBIUS_API_KEY;
+    return { status, outHeaders, text };
+  };
+
+  const badOrigin = await runProxy({ origin: "https://evil.example" }, { model: "alibaba/qwen3.8-flash", messages: [{ role: "user", content: "hi" }] });
+  assert.equal(badOrigin.status, 403);
+  assert.ok(badOrigin.outHeaders["access-control-allow-origin"]);
+
+  const badModel = await runProxy({ origin: "https://localrig-studio.vercel.app" }, { model: "openai/gpt-99-expensive", messages: [{ role: "user", content: "hi" }] });
+  assert.equal(badModel.status, 400);
+  assert.match(badModel.text, /not enabled/);
+});

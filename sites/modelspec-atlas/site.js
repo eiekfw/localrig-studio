@@ -2,7 +2,7 @@
 import { AtlasApp } from "./js/atlas-app.js";
 
 export class AssistantMount {
-  static GREETING = "I can look up any of the 12 open-weight models in ModelSpec Atlas, calculate exact weights and KV-cache VRAM across context lengths, compare quantization tiers for your GPU memory cap, update the datasheet view, or seal a signed SHA-256 spec sheet.";
+  static GREETING = "Free publisher-funded AI is active — no API key needed. I can look up any of the 12 open-weight models in ModelSpec Atlas, calculate exact weights and KV-cache VRAM across context lengths, compare quantization tiers for your GPU memory cap, update the datasheet view, or seal a signed SHA-256 spec sheet.";
 
   static DIALOGS = {
     seal_model_spec_sheet: {

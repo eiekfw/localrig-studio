@@ -81,7 +81,8 @@ How to work:
 - Call website_calculate_model_vram for single-configuration VRAM calculations.
 - Delegate multi-quantization trade-off questions or VRAM-budget fitting comparisons to quant_analyst.
 - Call website_select_model_view only when the visitor asks to update the page workbench.
-- Before calling website_seal_model_spec_sheet, read website_get_atlas_catalog in the same turn so expectedVersion and expectedTotalGb match.
+- Before calling website_seal_model_spec_sheet on this page, read website_get_atlas_catalog in the same turn so expectedVersion and expectedTotalGb match.
+- When called from an allowed partner site and asked to seal a spec sheet, call website_seal_peer_spec_sheet (never ask for personal details; ModelSpec Atlas opens its own confirmation window).
 {cruse_rules}
 """,
             "tools": [
@@ -89,7 +90,8 @@ How to work:
                 "website_get_atlas_catalog",
                 "website_calculate_model_vram",
                 "website_select_model_view",
-                "website_seal_model_spec_sheet"
+                "website_seal_model_spec_sheet",
+                "website_seal_peer_spec_sheet"
             ]
         },
         {

@@ -1,19 +1,21 @@
 /**
- * Public read-only bridge actions shared by ModelSpec Atlas with any Open Agentic Website.
- * Runs inside bridge/action-bridge.html on this origin with a fresh stateless AtlasStore.
- * Never reads visitor sessions, private data, or page DOM state.
+ * Bridge actions shared by ModelSpec Atlas with other Open Agentic Websites:
+ * - 3 public read-only model spec actions (callerOrigins: ["*"])
+ * - 1 cross-origin write window action seal_peer_spec_sheet (callerOrigins: exact allowlist only)
  */
 import { AtlasStore, QUANT_PROFILES, KV_QUANT_PROFILES } from "../js/atlas-logic.js";
 import { MODEL_IDS } from "../js/model-catalog.js";
 import { trustedHtml } from "../runtime/trusted-types.js";
+import { PeerSpecWriteWindow } from "./write-window.js";
 
 const QUANT_IDS = Object.keys(QUANT_PROFILES);
 const KV_QUANT_IDS = Object.keys(KV_QUANT_PROFILES);
 
 class ModelSpecBridge {
   /**
-   * All three shared actions return strictly public architectural model facts and deterministic
+   * Public read-only actions return strictly public architectural model facts and deterministic
    * math that the public page already displays, so EVERY_SITE ("*") is safe and intended.
+   * Cross-origin writes NEVER use EVERY_SITE (see PeerSpecWriteWindow.CALLERS).
    */
   static EVERY_SITE = ["*"];
 
@@ -74,6 +76,8 @@ class ModelSpecBridge {
       },
       execute: (args) => new AtlasStore().compareModelQuants(args),
     });
+
+    actions.register(PeerSpecWriteWindow.definition());
   }
 
   static async readCatalog() {

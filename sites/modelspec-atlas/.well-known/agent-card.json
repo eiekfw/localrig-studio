@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "0.2.0",
+  "name": "ModelSpec Atlas Oracle",
+  "description": "Independent Open Agentic Web datasheet oracle for 12 open-weight LLM architectures, deterministic weights + GQA/MLA KV-cache VRAM formulas, 7-quantization trade-offs, cross-origin write-window sealing, and a public Streamable HTTP /mcp server.",
+  "url": "https://modelspec-atlas.vercel.app/",
+  "version": "2.0.0",
+  "provider": {
+    "organization": "ModelSpec Atlas (Open Agentic Web 2027)",
+    "url": "https://github.com/eiekfw/localrig-studio"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "publisherFundedDefaultInference": true,
+    "publicMcpEndpoint": true,
+    "crossOriginWriteWindow": true
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "interfaces": {
+    "openAgenticWeb": {
+      "protocol": "nsdeploy-link/v1",
+      "manifestUrl": "https://modelspec-atlas.vercel.app/agent-manifest.json",
+      "networkUrl": "https://modelspec-atlas.vercel.app/modelspec_atlas",
+      "frontAgent": "modelspec_oracle"
+    },
+    "mcp": {
+      "transport": "streamable-http",
+      "url": "https://modelspec-atlas.vercel.app/mcp"
+    }
+  },
+  "skills": [
+    {
+      "id": "open-weight-catalog",
+      "name": "Open-Weight LLM Architecture Catalog",
+      "description": "Inspect verified parameter counts, layer counts, KV heads, MLA dimensions, and licenses across 12 open-weight models."
+    },
+    {
+      "id": "vram-and-quant-solver",
+      "name": "Deterministic VRAM & Quantization Solver",
+      "description": "Compute weights, KV cache, and runtime overhead across 7 quantization formats and 3 KV cache precisions."
+    },
+    {
+      "id": "cross-origin-spec-seal",
+      "name": "Cross-Origin Windowed Spec Sheet Sealing",
+      "description": "Seal tamper-evident SHA-256 + ECDSA P-256 model spec sheets inside ModelSpec Atlas's own origin window."
+    }
+  ]
+}

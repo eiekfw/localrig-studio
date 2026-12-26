@@ -2,6 +2,7 @@
   "protocol": "nsdeploy-agent-mcp/v1",
   "network": "modelspec_atlas",
   "front_man": "modelspec_oracle",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
+  "available": true,
+  "transport": "streamable-http",
+  "url": "https://modelspec-atlas.vercel.app/mcp"
 }

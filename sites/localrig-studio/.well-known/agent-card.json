@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "0.2.0",
+  "name": "LocalRig Studio Architect",
+  "description": "Privacy-first Open Agentic Web workstation designer: deterministic VRAM & roofline tok/s physics, interactive Cost-vs-Speed Pareto frontier, Rig A vs Rig B comparison, browser-local sly_data private budget vault, 4-origin consent-gated federation, and Web Crypto SHA-256 + ECDSA P-256 sealed dossiers.",
+  "url": "https://localrig-studio.vercel.app/",
+  "version": "2.0.0",
+  "provider": {
+    "organization": "LocalRig Studio (Open Agentic Web 2027)",
+    "url": "https://github.com/eiekfw/localrig-studio"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "publisherFundedDefaultInference": true,
+    "browserLocalPrivateVaultSlyData": true
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "interfaces": {
+    "openAgenticWeb": {
+      "protocol": "nsdeploy-link/v1",
+      "manifestUrl": "https://localrig-studio.vercel.app/agent-manifest.json",
+      "networkUrl": "https://localrig-studio.vercel.app/localrig_studio",
+      "frontAgent": "rig_architect"
+    }
+  },
+  "skills": [
+    {
+      "id": "hardware-vram-sizing",
+      "name": "Local LLM GPU & Unified-Memory Sizing",
+      "description": "Compute exact weights + GQA/MLA KV-cache VRAM, roofline decode tok/s, ATX 3.1 PSU transient headroom, and Rig A vs Rig B comparisons."
+    },
+    {
+      "id": "private-vault-tco",
+      "name": "36-Month Local-vs-Cloud TCO Break-Even",
+      "description": "Evaluate 36-month hardware capex plus electricity against cloud API spend using browser-local sly_data privacy isolation."
+    },
+    {
+      "id": "federated-mesh-consultation",
+      "name": "Consent-Gated 4-Origin Peer Consultation",
+      "description": "Consult ModelSpec Atlas, Pricing Beacon, and CarbonPulse Oracle across origins after explicit visitor consent."
+    },
+    {
+      "id": "cryptographic-dossier-sealing",
+      "name": "SHA-256 + ECDSA P-256 Build Dossier Sealing",
+      "description": "Seal verified workstation BOM receipts in-browser after explicit visitor confirmation."
+    }
+  ]
+}

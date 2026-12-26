@@ -10,7 +10,8 @@
         "agentified-website",
         "llm-specs",
         "vram-calculator",
-        "open-weights"
+        "open-weights",
+        "mcp-server"
       ],
       "sample_queries": [
         "How much VRAM does Qwen3-32B need at Q4_K_M with 32768 context and Q8_0 KV cache?",
@@ -22,7 +23,8 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://modelspec-atlas.vercel.app/api/v1",
+    "publisher_funded": true,
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
@@ -30,14 +32,15 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only; exposes three public read-only model spec actions to any peer via bridge."
+    "note": "Local agents and page-local actions only; exposes three public read-only model spec actions to any peer via bridge, one exact-origin write window to LocalRig Studio, and a public Streamable HTTP /mcp server."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "modelspec_atlas",
     "front_man": "modelspec_oracle",
-    "available": false,
-    "reason": "This is a static bundle; a public MCP facade requires an application host."
+    "available": true,
+    "transport": "streamable-http",
+    "url": "https://modelspec-atlas.vercel.app/mcp"
   },
   "theme": {
     "primary": "#1d4ed8"
@@ -66,7 +69,7 @@
     "browser_mock": false,
     "direct_byok": true,
     "direct_mcp_requires_cors": true,
-    "public_mcp_facade": false
+    "public_mcp_facade": true
   },
   "actions": {
     "version": 1,
@@ -77,7 +80,8 @@
       "calculate_model_vram",
       "compare_quantizations",
       "select_model_view",
-      "seal_model_spec_sheet"
+      "seal_model_spec_sheet",
+      "seal_peer_spec_sheet"
     ]
   }
 }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LocalRig Studio — Privacy-First Local AI Hardware &amp; TCO Workbench</title>
-  <meta name="description" content="Open Agentic Web (MVP Profile 0.3) local LLM rig designer: deterministic VRAM &amp; roofline tok/s physics, browser-local sly_data private budget vault, and consent-gated federation to ModelSpec Atlas.">
+  <meta name="description" content="Open Agentic Web (MVP Profile 0.3) local LLM rig designer: publisher-funded zero-key multi-agent chat, deterministic VRAM &amp; Pareto frontier physics, browser-local sly_data private budget vault, and 4-origin consent-gated federation.">
   <link rel="agent-manifest" href="./agent-manifest.json">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./js/rig-fit-badge.js"></script>
@@ -26,13 +26,14 @@
           </div>
           <div>
             <h1>LocalRig Studio</h1>
-            <p class="studio-lead">Hardware telemetry bench for local LLM workstations. Compute deterministic VRAM, GQA/MoE KV-cache, roofline tok/s, and 36-month cloud break-even right in your browser while your budget cap and electricity tariff remain locked inside browser-local <code>sly_data</code>.</p>
+            <p class="studio-lead">Hardware telemetry bench for local LLM workstations. Size GPUs on a live Pareto frontier, compare rigs side-by-side, and chat with our publisher-funded 3-agent network across 4 federated origins while your budget cap and electricity tariff stay locked inside browser-local <code>sly_data</code>.</p>
           </div>
         </div>
         <div class="status-pills">
           <span class="spec-pill" id="studio-version-tag">Build v1</span>
+          <span class="spec-pill spec-pill-funded">Publisher-Funded AI · Zero Key</span>
           <span class="spec-pill spec-pill-vault"><span class="led-dot" aria-hidden="true"></span>sly_data vault: local only</span>
-          <span class="spec-pill">OAW MVP 0.3</span>
+          <span class="spec-pill">4-Origin OAW Mesh</span>
         </div>
       </div>
 
@@ -80,11 +81,51 @@
 
         <div class="bench-panel">
           <div class="panel-head">
+            <h2>Interactive cost vs decode speed Pareto frontier</h2>
+            <span class="panel-tag">Click any silicon node to load</span>
+          </div>
+          <div id="pareto-chart-host"></div>
+        </div>
+
+        <div class="bench-panel">
+          <div class="panel-head">
             <h2>36-month local hardware vs cloud API break-even</h2>
             <span class="panel-tag">Computed locally with vault tariff</span>
           </div>
           <div id="tco-curve-host"></div>
           <p id="tco-monthly-line" class="tco-summary-line"></p>
+        </div>
+
+        <div class="bench-panel">
+          <div class="panel-head">
+            <h2>Side-by-side Rig A vs Rig B telemetry diff</h2>
+            <span class="panel-tag">Same model workload</span>
+          </div>
+          <div class="compare-bar">
+            <div class="field">
+              <label for="compare-hardware">Compare against Rig B</label>
+              <select id="compare-hardware"></select>
+            </div>
+            <div class="field compare-count-field">
+              <label for="compare-gpu-count">Rig B GPUs</label>
+              <input id="compare-gpu-count" type="number" min="1" max="4" value="2">
+            </div>
+            <button type="button" id="swap-rigs-btn" class="btn-outline">Swap A ↔ B</button>
+          </div>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="compare-head-a">Rig A</th>
+                  <th id="compare-head-b">Rig B</th>
+                  <th>Delta (B − A)</th>
+                </tr>
+              </thead>
+              <tbody id="compare-table-body"></tbody>
+            </table>
+          </div>
+          <p id="compare-verdict" class="tco-summary-line"></p>
         </div>
 
         <div class="bench-panel">
@@ -132,7 +173,11 @@
         <div class="bench-panel bench-panel-plate">
           <div class="panel-head">
             <h2>Hardware &amp; workload controls</h2>
-            <span class="panel-tag">8 silicon profiles</span>
+            <button type="button" id="detect-gpu-btn" class="btn-detect">Detect My GPU (WebGPU)</button>
+          </div>
+          <div id="gpu-detect-box" class="gpu-detect-box" hidden>
+            <div id="gpu-detect-text"></div>
+            <button type="button" id="apply-detected-gpu-btn" class="btn-outline" hidden>Load matched rig</button>
           </div>
           <div class="controls-grid">
             <div class="field field-full">
@@ -229,25 +274,33 @@
 
         <div class="bench-panel peer-panel">
           <div class="panel-head">
-            <h2>Cross-origin federation</h2>
-            <span class="panel-tag">Second origin</span>
+            <h2>4-origin cross-ecosystem mesh</h2>
+            <span class="panel-tag">3 live peers</span>
           </div>
-          <div class="federation-diagram" aria-hidden="true">
-            <div class="fed-node">LocalRig Studio</div>
-            <div class="fed-gate">Consent Card</div>
-            <div class="fed-node fed-node-peer">ModelSpec Atlas</div>
+          <div class="mesh-stack" aria-hidden="true">
+            <div class="fed-node">LocalRig Studio (Origin 1)</div>
+            <div class="fed-gate">Explicit Consent Card (&lt;140 chars, 0 private vault bytes)</div>
+            <div class="mesh-peers">
+              <div class="fed-node fed-node-peer">ModelSpec Atlas</div>
+              <div class="fed-node fed-node-peer">Pricing Beacon</div>
+              <div class="fed-node fed-node-peer">CarbonPulse</div>
+            </div>
           </div>
-          <p class="peer-meta">For extended open-weight catalogs (such as DeepSeek-V3 671B MLA or Gemma-3-12B) and 7-tier quantization tables, our assistant asks <a id="peer-atlas-link" href="https://modelspec-atlas.vercel.app/">ModelSpec Atlas</a> after showing you an explicit Consent Card (&lt;140 chars, zero private vault data).</p>
-          <button type="button" id="probe-peer-btn" class="btn-outline">Inspect live ModelSpec Atlas manifest</button>
-          <div id="peer-probe-output" class="peer-probe-box" hidden></div>
+          <ul class="peer-list">
+            <li><a id="peer-atlas-link" href="https://modelspec-atlas.vercel.app/">ModelSpec Atlas</a> — 12-model datasheet, 7-quant solver, cross-origin write window, &amp; public <code>/mcp</code>.</li>
+            <li><a id="peer-pricing-link" href="https://pricing-beacon-hub.github.io/">Pricing Beacon</a> — Community peer indexing 470+ live cloud AI API &amp; GPU compute rates.</li>
+            <li><a id="peer-carbon-link" href="https://carbonpulse-oracle-262249810904.us-central1.run.app/">CarbonPulse Oracle</a> — Community peer forecasting 48-hour grid carbon intensity (gCO2eq/kWh).</li>
+          </ul>
+          <button type="button" id="probe-peer-btn" class="btn-outline">Verify all 3 live peer manifests (CORS)</button>
+          <pre id="peer-probe-output" class="peer-probe-box" hidden></pre>
         </div>
       </aside>
     </section>
 
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask LocalRig Studio</h2>
-      <p>Coordinate with our three-agent network (<code>rig_architect</code>, <code>hardware_engineer</code>, and <code>tco_analyst</code>) to size GPUs, check 36-month local-vs-cloud break-even against your browser-local vault, ask ModelSpec Atlas across origins after a consent card, or seal a confirmed SHA-256 build dossier.</p>
-      <p class="assistant-note">Your messages and the non-private rig configuration go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p>Coordinate with our three-agent network (<code>rig_architect</code>, <code>hardware_engineer</code>, and <code>tco_analyst</code>) right away with <strong>publisher-funded free AI (no API key needed)</strong>, or switch to your own key in <code>⚙ AI model settings</code>. Compare rigs, check 36-month break-even against your browser-local vault, consult ModelSpec Atlas, Pricing Beacon, or CarbonPulse Oracle after a consent card, or seal a confirmed SHA-256 build dossier.</p>
+      <p class="assistant-note">Your messages and the non-private rig configuration go to the active inference router (free site router by default, or the BYOK provider you choose). You confirm anything that cannot be undone before it happens.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
@@ -261,7 +314,7 @@
 
     <footer class="studio-footer">
       <div id="studio-scope-note">LocalRig Studio computes deterministic VRAM, roofline decode speed, PSU headroom, and 36-month TCO in your browser. It does not sell hardware, place retailer orders, or track live store inventory.</div>
-      <div>Open-source physics: <code>@localrig/vram-physics</code> (MIT) · Runtime: <code>nsDeploy</code> (Apache-2.0)</div>
+      <div>Open-source physics: <code>@localrig/vram-physics</code> (MIT) · Discovery: <a href="./.well-known/agent-card.json">A2A Agent Card</a> · Runtime: <code>nsDeploy</code> (Apache-2.0)</div>
     </footer>
   </main>
 </body>

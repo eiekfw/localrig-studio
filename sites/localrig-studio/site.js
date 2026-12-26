@@ -2,7 +2,7 @@
 import { StudioApp } from "./js/studio-app.js";
 
 export class AssistantMount {
-  static GREETING = "I can size GPUs and unified-memory systems for open-weight LLMs, compute 36-month local-vs-cloud TCO against your browser-local private vault, consult ModelSpec Atlas on a second origin after your consent, update the blueprint, or seal a signed SHA-256 build dossier.";
+  static GREETING = "Free publisher-funded AI is active — no API key needed. I can size GPUs and unified-memory rigs, compare Rig A vs Rig B, check 36-month TCO against your browser-local private vault, consult ModelSpec Atlas, Pricing Beacon, or CarbonPulse Oracle after your consent, or seal a signed SHA-256 build dossier.";
 
   static DIALOGS = {
     seal_build_dossier: {

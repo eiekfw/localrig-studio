@@ -12,7 +12,7 @@ const KV_QUANT_IDS = Object.keys(KV_QUANT_PROFILES);
 export function registerActions(actions) {
   actions.register({
     name: "get_studio_state",
-    description: "Read the public hardware catalog, preset open-weight models, active rig configuration, VRAM fit status, build version, TCO summary flags, latest sealed dossier, and page facts/links (including ModelSpec Atlas URL). Private vault raw numbers stay hidden from the model. Changes nothing.",
+    description: "Read the public hardware catalog, preset open-weight models, active rig configuration, VRAM fit status, build version, TCO summary flags, latest sealed dossier, and page facts/links (including ModelSpec Atlas, Pricing Beacon, and CarbonPulse Oracle URLs). Private vault raw numbers stay hidden from the model. Changes nothing.",
     effect: "read",
     inputSchema: {
       type: "object",
@@ -45,8 +45,31 @@ export function registerActions(actions) {
   });
 
   actions.register({
+    name: "compare_rigs",
+    description: "Run a side-by-side deterministic comparison between Rig A and Rig B for the same open-weight model workload, returning capex delta, usable VRAM delta, roofline decode speed ratio, power draw delta, 36-month net TCO savings delta, and a fit verdict. Changes nothing.",
+    effect: "read",
+    inputSchema: {
+      type: "object",
+      properties: {
+        hardwareIdA: { type: "string", enum: [...HARDWARE_IDS], description: "Rig A hardware ID (defaults to active rig)." },
+        gpuCountA: { type: "integer", minimum: 1, maximum: 4, description: "Rig A GPU count." },
+        hardwareIdB: { type: "string", enum: [...HARDWARE_IDS], description: "Rig B hardware ID." },
+        gpuCountB: { type: "integer", minimum: 1, maximum: 4, description: "Rig B GPU count." },
+        modelId: { type: "string", enum: [...STUDIO_MODEL_IDS], description: "Model ID to compare both rigs on." },
+        quant: { type: "string", enum: QUANT_IDS, description: "Weight quantization format." },
+        kvQuant: { type: "string", enum: KV_QUANT_IDS, description: "KV cache precision." },
+        contextLength: { type: "integer", minimum: 1024, maximum: 131072, description: "Context window in tokens." },
+        monthlyTokensMillions: { type: "number", minimum: 1, maximum: 2000, description: "Monthly token volume in millions." },
+      },
+      required: ["hardwareIdB"],
+      additionalProperties: false,
+    },
+    execute: (args) => StudioApp.page.compareRigs(args),
+  });
+
+  actions.register({
     name: "configure_rig",
-    description: "Update the interactive hardware blueprint and 36-month TCO workbench on the page with a chosen hardware, GPU count, model, quantization, KV precision, context length, PSU wattage, or monthly token volume. Call this write action only when the visitor asks to update or load a rig configuration on the page.",
+    description: "Update the interactive hardware blueprint, Pareto frontier, and 36-month TCO workbench on the page with a chosen hardware, GPU count, model, quantization, KV precision, context length, PSU wattage, or monthly token volume. Call this write action only when the visitor asks to update or load a rig configuration on the page.",
     effect: "write",
     inputSchema: {
       type: "object",

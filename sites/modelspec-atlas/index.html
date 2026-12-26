@@ -19,8 +19,9 @@
       </div>
       <div class="atlas-meta">
         <span class="meta-chip" id="atlas-version-tag">Datasheet v1</span>
-        <span class="meta-chip meta-chip-open">Open peer bridge: 3 reads (*)</span>
-        <span class="meta-chip">OAW MVP 0.3</span>
+        <span class="meta-chip meta-chip-open">Publisher-Funded AI · Zero Key</span>
+        <span class="meta-chip meta-chip-open">Bridge: 3 reads (*) + 1 write window</span>
+        <span class="meta-chip">Public /mcp + A2A</span>
       </div>
     </div>
   </header>
@@ -65,9 +66,11 @@
         </div>
 
         <div class="peer-interop-box">
-          <strong>Callable by any Open Agentic Website</strong>
-          <div>Add this peer network URL to your agent's <code>tools</code> list to query live VRAM specs via our public read-only action bridge:</div>
+          <strong>Callable by any Open Agentic Website or MCP client</strong>
+          <div>Peer agent network URL (3 open reads + cross-origin write window):</div>
           <code id="atlas-network-url-display">https://modelspec-atlas.vercel.app/modelspec_atlas</code>
+          <div style="margin-top:8px;">Public Streamable HTTP MCP endpoint (CORS <code>*</code>):</div>
+          <code>https://modelspec-atlas.vercel.app/mcp</code>
         </div>
       </aside>
 
@@ -198,7 +201,7 @@
 
     <footer class="atlas-footer">
       <div id="atlas-scope-note">ModelSpec Atlas publishes verified open-weight architectural specs only. It does not sell hardware, host model weights, or quote live retail GPU inventory.</div>
-      <div>Hardware &amp; TCO companion: <a id="companion-studio-link" href="https://localrig-studio.vercel.app/">LocalRig Studio</a></div>
+      <div>Hardware &amp; TCO companion: <a id="companion-studio-link" href="https://localrig-studio.vercel.app/">LocalRig Studio</a> · <a href="./mcp">MCP</a> · <a href="./.well-known/agent-card.json">A2A Agent Card</a></div>
     </footer>
   </main>
 </body>
