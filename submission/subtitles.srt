@@ -1,0 +1,143 @@
+1
+00:00:03,100 --> 00:00:06,308
+Meet LocalRig Studio a privacy-first Open Agentic
+
+2
+00:00:06,343 --> 00:00:09,489
+Website for sizing local LLM workstations Every
+
+3
+00:00:09,524 --> 00:00:11,470
+physics metric runs right in your browser with
+
+4
+00:00:11,505 --> 00:00:15,763
+zero API key click Detect My GPU for local WebGPU
+
+5
+00:00:15,798 --> 00:00:18,381
+inspection or click any silicon node on our
+
+6
+00:00:18,416 --> 00:00:21,022
+interactive Cost-versus-Speed Pareto frontier to
+
+7
+00:00:21,057 --> 00:00:23,522
+update the calibrated VRAM blueprint and
+
+8
+00:00:23,557 --> 00:00:26,085
+side-by-side Rig A versus Rig B diff
+
+9
+00:00:26,980 --> 00:00:30,110
+Your budget cap electricity tariff power ceiling
+
+10
+00:00:30,176 --> 00:00:32,181
+and project codename stay locked inside
+
+11
+00:00:32,216 --> 00:00:35,176
+browser-local sly data recomputing 36-month
+
+12
+00:00:35,211 --> 00:00:37,440
+local-versus-cloud break-even curves without
+
+13
+00:00:37,475 --> 00:00:40,621
+leaking private numbers LocalRig Studio also links
+
+14
+00:00:40,656 --> 00:00:43,586
+three live Open Agentic Web peers over CORS
+
+15
+00:00:43,829 --> 00:00:46,942
+ModelSpec Atlas Pricing Beacon and CarbonPulse
+
+16
+00:00:46,977 --> 00:00:47,453
+Oracle
+
+17
+00:00:48,360 --> 00:00:50,283
+Thanks to our rate-limited publisher-funded
+
+18
+00:00:50,318 --> 00:00:52,936
+inference proxy visitors chat with our three-agent
+
+19
+00:00:52,971 --> 00:00:56,188
+network right away with no API key Watch as we ask
+
+20
+00:00:56,223 --> 00:00:59,454
+about DeepSeek-V3 six hundred seventy-one billion
+
+21
+00:00:59,489 --> 00:01:02,426
+MLA VRAM Before touching another origin the
+
+22
+00:01:02,461 --> 00:01:05,268
+browser pauses with an explicit Consent Card Click
+
+23
+00:01:05,303 --> 00:01:08,027
+Allow and ModelSpec Atlas runs right in our tab to
+
+24
+00:01:08,062 --> 00:01:10,704
+return the exact four hundred ten point four eight
+
+25
+00:01:10,739 --> 00:01:11,770
+gigabyte breakdown
+
+26
+00:01:12,970 --> 00:01:15,647
+Once your workstation build is ready seal it into
+
+27
+00:01:15,682 --> 00:01:20,930
+a Web Crypto SHA-256 and ECDSA P-256 receipt right
+
+28
+00:01:20,965 --> 00:01:23,958
+inside the browser Intact verification passes
+
+29
+00:01:23,993 --> 00:01:26,376
+instantly while simulating a one-dollar tamper
+
+30
+00:01:26,411 --> 00:01:28,762
+immediately breaks the cryptographic signature
+
+31
+00:01:29,670 --> 00:01:32,713
+Our second origin ModelSpec Atlas publishes twelve
+
+32
+00:01:32,748 --> 00:01:35,236
+verified open-weight models a cross-origin
+
+33
+00:01:35,271 --> 00:01:38,668
+confirmation write window a public Streamable HTTP
+
+34
+00:01:38,703 --> 00:01:42,969
+MCP server and A2A Agent Cards all powered by our
+
+35
+00:01:43,004 --> 00:01:46,389
+MIT open-source VRAM physics library and passing
+
+36
+00:01:46,424 --> 00:01:48,445
+every Stage 1 conformance check live
